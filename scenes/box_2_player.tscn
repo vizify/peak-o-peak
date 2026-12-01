@@ -1,4 +1,4 @@
-[gd_scene load_steps=0 format=3 uid="uid://cysyf8tf1u53h"]
+[gd_scene format=3 uid="uid://cysyf8tf1u53h"]
 
 [ext_resource type="Script" uid="uid://okoywaref6a4" path="res://scripts/box.gd" id="1_84vwl"]
 [ext_resource type="Texture2D" uid="uid://ctfl0l3b4gtwp" path="res://asssets/temp/cyan.png" id="1_g08b7"]
@@ -11,9 +11,18 @@ size = Vector2(64, 58)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6pi3c"]
 size = Vector2(100, 91)
 
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_box2"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+
 [node name="Box2player" type="RigidBody2D" unique_id=1512670412 groups=["object"]]
 physics_material_override = SubResource("PhysicsMaterial_g08b7")
 gravity_scale = 0.0
+lock_rotation = true
 contact_monitor = true
 max_contacts_reported = 4
 linear_damp = 4.0
@@ -27,7 +36,11 @@ position = Vector2(-1, 0)
 shape = SubResource("RectangleShape2D_84vwl")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=789041231]
+collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=82978360]
 position = Vector2(-1, 1.5)
 shape = SubResource("RectangleShape2D_6pi3c")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
+replication_config = SubResource("SceneReplicationConfig_box2")

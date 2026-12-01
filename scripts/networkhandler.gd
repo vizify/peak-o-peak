@@ -18,6 +18,13 @@ func _ready() -> void:
 
 # Create server
 func start_server() -> void:
+	if (
+		multiplayer.has_multiplayer_peer()
+		and not (multiplayer.multiplayer_peer is OfflineMultiplayerPeer)
+		and multiplayer.is_server()
+		and multiplayer.multiplayer_peer.get_connection_status() == MultiplayerPeer.CONNECTION_CONNECTED
+	):
+		return
 	waiting_to_join = false
 	peer = ENetMultiplayerPeer.new()
 	peer.create_server(PORT, MAX_CLIENT)
@@ -26,6 +33,13 @@ func start_server() -> void:
 
 # Create client
 func start_client(ip: String = IP_ADDRESS) -> void:
+	if (
+		multiplayer.has_multiplayer_peer()
+		and not (multiplayer.multiplayer_peer is OfflineMultiplayerPeer)
+		and not multiplayer.is_server()
+		and multiplayer.multiplayer_peer.get_connection_status() == MultiplayerPeer.CONNECTION_CONNECTED
+	):
+		return
 	target_ip = ip
 	waiting_to_join = true
 	peer = ENetMultiplayerPeer.new()

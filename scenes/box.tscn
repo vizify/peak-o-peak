@@ -1,17 +1,28 @@
 [gd_scene format=3 uid="uid://bw7kebg6ngmnl"]
 
 [ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="1_3inec"]
+[ext_resource type="Script" uid="uid://okoywaref6a4" path="res://scripts/box.gd" id="2_boxgd"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ks2v0"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_c2ln5"]
 size = Vector2(231.375, 251.875)
 
-[node name="Box" type="RigidBody2D" unique_id=1477571142]
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_box"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+
+[node name="Box" type="RigidBody2D" unique_id=1477571142 groups=["object"]]
 mass = 5.358
 physics_material_override = SubResource("PhysicsMaterial_ks2v0")
 gravity_scale = 0.0
 linear_damp = 4.0
+script = ExtResource("2_boxgd")
+required_players = 1
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=244764753]
 position = Vector2(75, 70)
@@ -22,3 +33,6 @@ texture = ExtResource("1_3inec")
 position = Vector2(75.078125, 73.515625)
 scale = Vector2(0.25, 0.25)
 shape = SubResource("RectangleShape2D_c2ln5")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
+replication_config = SubResource("SceneReplicationConfig_box")
