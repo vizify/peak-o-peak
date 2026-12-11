@@ -65,3 +65,7 @@ pause={
 2d_physics/layer_3="Consumable"
 2d_physics/layer_4="Box"
 2d_physics/layer_8="Win_zone"
+
+[rendering]
+
+textures/canvas_textures/default_texture_filter=0
