@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ctfl0l3b4gtwp"
-path="res://.godot/imported/cyan.png-863957dab729e4b4bcbc0bf0677259d8.ctex"
+uid="uid://cpicrt7phyeib"
+path="res://.godot/imported/placeholder64.png-5ce805205b3a32d97610c08c4f7da5c5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://asssets/temp/cyan.png"
-dest_files=["res://.godot/imported/cyan.png-863957dab729e4b4bcbc0bf0677259d8.ctex"]
+source_file="res://asssets/sprites/temp/placeholder64.png"
+dest_files=["res://.godot/imported/placeholder64.png-5ce805205b3a32d97610c08c4f7da5c5.ctex"]
 
 [params]
 

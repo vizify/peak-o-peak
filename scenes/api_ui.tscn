@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://xsdu0iodoh2d" path="res://scripts/api_ui.gd" id="1_vxb41"]
 
-[node name="API" type="Control"]
+[node name="API" type="Control" unique_id=71249258]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -11,16 +11,16 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_vxb41")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="."]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=104685175]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="Server" type="Button" parent="VBoxContainer"]
+[node name="Server" type="Button" parent="VBoxContainer" unique_id=496789509]
 layout_mode = 2
 text = "SERVER "
 
-[node name="Client" type="Button" parent="VBoxContainer"]
+[node name="Client" type="Button" parent="VBoxContainer" unique_id=41006565]
 layout_mode = 2
 text = "CLIENT"
 
