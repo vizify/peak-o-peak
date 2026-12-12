@@ -43,7 +43,7 @@ script = ExtResource("1_1v48j")
 
 [node name="PlayerSprite" type="AnimatedSprite2D" parent="." unique_id=1221941513]
 position = Vector2(0.5, -0.50000167)
-scale = Vector2(0.47692305, 0.92187506)
+scale = Vector2(0.4, 0.773)
 sprite_frames = SubResource("SpriteFrames_rvcim")
 animation = &"idle"
 
@@ -54,3 +54,9 @@ shape = SubResource("RectangleShape2D_1v48j")
 replication_config = SubResource("SceneReplicationConfig_7qj22")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=427448791]
+position = Vector2(116, 1)
+limit_enabled = false
+limit_left = 0
+limit_top = -19
+limit_right = 109
+limit_bottom = 33
