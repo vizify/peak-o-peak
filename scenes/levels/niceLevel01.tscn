@@ -2,8 +2,11 @@
 
 [ext_resource type="Texture2D" uid="uid://c3s2n7t20r77f" path="res://asssets/sprites/world_tileset.png" id="1_b4n6p"]
 [ext_resource type="TileSet" uid="uid://8yhd7byghgfi" path="res://asssets/tilesets/world_tileset.tres" id="2_8bgeu"]
+[ext_resource type="PackedScene" uid="uid://yxhpthrnwp3r" path="res://scenes/elements/key.tscn" id="3_wrvyb"]
+[ext_resource type="PackedScene" uid="uid://bw7kebg6ngmnl" path="res://scenes/elements/box.tscn" id="4_bx3x5"]
+[ext_resource type="PackedScene" uid="uid://c668ce7quu476" path="res://scenes/elements/door.tscn" id="5_55dhd"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_isg0e"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_x12l0"]
 texture = ExtResource("1_b4n6p")
 0:0/0 = 0
 1:0/0 = 0
@@ -136,7 +139,7 @@ texture = ExtResource("1_b4n6p")
 
 [sub_resource type="TileSet" id="TileSet_8bgeu"]
 physics_layer_0/collision_layer = 1
-sources/0 = SubResource("TileSetAtlasSource_isg0e")
+sources/0 = SubResource("TileSetAtlasSource_x12l0")
 
 [node name="NiceLevel01" type="Node2D" unique_id=1783044414]
 
@@ -159,4 +162,11 @@ tile_set = ExtResource("2_8bgeu")
 
 [node name="Interactables" type="Node2D" parent="TileMap/elementLayer" unique_id=615924778]
 
-[node name="Key" type="Sprite2D" parent="TileMap/elementLayer/Interactables" unique_id=1584647124]
+[node name="Key" parent="TileMap/elementLayer/Interactables" unique_id=939667958 instance=ExtResource("3_wrvyb")]
+position = Vector2(581, 421)
+
+[node name="Box" parent="TileMap/elementLayer/Interactables" unique_id=1477571142 groups=["object"] instance=ExtResource("4_bx3x5")]
+position = Vector2(359, 371)
+
+[node name="Door" parent="TileMap/elementLayer/Interactables" unique_id=1748384293 instance=ExtResource("5_55dhd")]
+position = Vector2(1549, 448)
