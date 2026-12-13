@@ -4,7 +4,7 @@ const SPEED : float = 500
 const JUMP_VELOCITY : float = -500.0
 const GRAVITY_MULTIPLIER : float = 2.0
 const PUSH_IMPULSE : float = 10.0
-const SPAWN_POS : Vector2 = Vector2(100, 200)
+const SPAWN_POS : Vector2 = Vector2(100, 400)
 
 var in_win_zone = false
 var has_key = false
@@ -12,6 +12,9 @@ var was_on_floor = false
 
 func _ready() -> void:
 	if is_multiplayer_authority():
+		var cam := get_node_or_null("Camera2D")
+		if cam:
+			cam.make_current()
 		var base_pos := SPAWN_POS
 		var spawner = get_parent().get_node_or_null("MultiplayerSpawner")
 		if spawner and "spawn_pos" in spawner:

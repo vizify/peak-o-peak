@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cg0m634u8y211"
-path="res://.godot/imported/placeholder8.png-74f59abaacb166615a2822353795abbc.ctex"
+uid="uid://c3s2n7t20r77f"
+path="res://.godot/imported/world_tileset.png-93ed65daa92dc24624f0c27612895bba.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://asssets/temp/placeholder8.png"
-dest_files=["res://.godot/imported/placeholder8.png-74f59abaacb166615a2822353795abbc.ctex"]
+source_file="res://asssets/sprites/world_tileset.png"
+dest_files=["res://.godot/imported/world_tileset.png-93ed65daa92dc24624f0c27612895bba.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ccfblq1wt86ho"
-path="res://.godot/imported/tileset_basis.png-0ff049628bb0ed43558df107590c1a6b.ctex"
+uid="uid://lf86melrqkfo"
+path="res://.godot/imported/slime_purple.png-def17e720189c2801950f5af27c625ae.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://asssets/visualizations/tileset_basis.png"
-dest_files=["res://.godot/imported/tileset_basis.png-0ff049628bb0ed43558df107590c1a6b.ctex"]
+source_file="res://asssets/sprites/slime_purple.png"
+dest_files=["res://.godot/imported/slime_purple.png-def17e720189c2801950f5af27c625ae.ctex"]
 
 [params]
 

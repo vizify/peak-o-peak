@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://daubou73bfet"]
+
+[ext_resource type="PackedScene" uid="uid://cbs3fobo6ds2m" path="res://scenes/levels/niceLevel01.tscn" id="1_6npwu"]
+[ext_resource type="PackedScene" uid="uid://d1tycwkquf676" path="res://scenes/player_0.tscn" id="2_bgojx"]
+[ext_resource type="PackedScene" uid="uid://dpcdgrllbilkj" path="res://scenes/MainMenu.tscn" id="5_6npwu"]
+[ext_resource type="Script" uid="uid://owfhkby11oib" path="res://scripts/multiplayer_spawner.gd" id="5_fojdn"]
+[ext_resource type="PackedScene" uid="uid://cnyaqyijtu25r" path="res://scenes/LevelSelection.tscn" id="6_bgojx"]
+[ext_resource type="PackedScene" uid="uid://cy77a22t4dgfo" path="res://scenes/api_ui.tscn" id="6_bu78e"]
+[ext_resource type="AudioStream" uid="uid://0ajf5f6ae2ip" path="res://asssets/audio/backgroundMusic/pico_parc.mp3" id="9_b3dwu"]
+
+[node name="Game" type="Node2D" unique_id=556862850]
+position = Vector2(55, 39)
+
+[node name="Main Menu" parent="." unique_id=1155012600 instance=ExtResource("5_6npwu")]
+visible = false
+
+[node name="Levelselection" parent="." unique_id=1230831347 instance=ExtResource("6_bgojx")]
+visible = false
+
+[node name="NiceLevel01" parent="." unique_id=1783044414 instance=ExtResource("1_6npwu")]
+position = Vector2(-47, 54)
+
+[node name="API" parent="." unique_id=71249258 instance=ExtResource("6_bu78e")]
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 143.0
+offset_top = 661.0
+offset_right = 143.0
+offset_bottom = 661.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=1302614675]
+_spawnable_scenes = PackedStringArray("uid://d1tycwkquf676")
+spawn_path = NodePath("..")
+script = ExtResource("5_fojdn")
+network_player = ExtResource("2_bgojx")
+
+[node name="player 1" parent="." unique_id=1533181133 instance=ExtResource("2_bgojx")]
+position = Vector2(543, 852)
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1513695541]
+position = Vector2(325, -23)
+stream = ExtResource("9_b3dwu")
+autoplay = true
