@@ -20,16 +20,19 @@ func _apply_collected(peer_id: int):
 	
 	for player in get_tree().get_nodes_in_group("player"):
 		player.has_key = (player.get_multiplayer_authority() == peer_id)
+		
+	print("Key collected by peer ", peer_id)
 
+@rpc("any_peer", "call_remote", "reliable")
 func _request_collect():
-	if not is_collected() and not multiplayer.is_server():
-		_apply_collected(multiplayer.get_remote_sender_id())
+	if not is_collected() and multiplayer.is_server():
+		_apply_collected.rpc(multiplayer.get_remote_sender_id())
 
 func _on_body_entered(body):
 	#print("key entered")
 	if body.is_in_group("player") and not is_collected() and body.is_multiplayer_authority():
 		if not multiplayer.has_multiplayer_peer() or multiplayer.is_server():
-			_apply_collected(body.is_multiplayer_authority())
+			_apply_collected.rpc(body.get_multiplayer_authority())
 		else:
 			_request_collect.rpc_id(1)	
 
@@ -50,5 +53,14 @@ func _reset_key():
 	visible = true
 	set_deferred("monitoring", true)
 	set_deferred("monitorable", true)
+	
 func _ready():
 	add_to_group("key")
+	multiplayer.connected_to_server.connect(_on_connected_to_server)
+	multiplayer.peer_disconnected.connect(_on_peer_disconnected)
+	if not multiplayer.is_server() and multiplayer.multiplayer_peer.get_connection_status() == MultiplayerPeer.CONNECTION_CONNECTED:
+		_request_state_sync.rpc_id(1)
+
+func _on_connected_to_server():
+	if not multiplayer.is_server():
+		_request_state_sync.rpc_id(1)
