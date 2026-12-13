@@ -1,0 +1,42 @@
+[gd_scene load_steps=6 format=3 uid="uid://cfwpsdqxhnbr7"]
+
+[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="1_3inec"]
+[ext_resource type="Script" uid="uid://okoywaref6a4" path="res://scripts/box.gd" id="2_boxgd"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ks2v0"]
+friction = 0.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c2ln5"]
+size = Vector2(231.375, 251.875)
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_box"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+
+[node name="Box" type="RigidBody2D" groups=["object"]]
+mass = 5.358
+physics_material_override = SubResource("PhysicsMaterial_ks2v0")
+gravity_scale = 2.0
+lock_rotation = true
+contact_monitor = true
+max_contacts_reported = 8
+linear_damp_mode = 1
+script = ExtResource("2_boxgd")
+required_players = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(75, 70)
+scale = Vector2(0.5, 0.482)
+texture = ExtResource("1_3inec")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(75.078125, 73.515625)
+scale = Vector2(0.25, 0.25)
+shape = SubResource("RectangleShape2D_c2ln5")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
+replication_config = SubResource("SceneReplicationConfig_box")

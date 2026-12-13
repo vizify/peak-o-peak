@@ -10,6 +10,7 @@ var peer: ENetMultiplayerPeer
 var current_level: String = ""
 var waiting_to_join: bool = false
 var target_ip: String = IP_ADDRESS
+var active_spawner: Node = null
 
 func _ready() -> void:
 	multiplayer.peer_connected.connect(_on_peer_connected)
@@ -63,3 +64,40 @@ func _on_peer_connected(id: int) -> void:
 func load_level(scene_path: String) -> void:
 	current_level = scene_path
 	get_tree().change_scene_to_file(scene_path)
+
+func _get_active_spawner() -> Node:
+	if is_instance_valid(active_spawner):
+		return active_spawner
+	var scene := get_tree().current_scene
+	if scene == null:
+		return null
+	return scene.get_node_or_null("MultiplayerSpawner")
+
+@rpc("any_peer", "reliable")
+func notify_level_ready() -> void:
+	if not multiplayer.is_server():
+		return
+	var spawner := _get_active_spawner()
+	if spawner and spawner.has_method("handle_client_level_ready"):
+		spawner.handle_client_level_ready(multiplayer.get_remote_sender_id())
+
+@rpc("authority", "call_remote", "reliable")
+func ensure_players_in_level(players_data: Array) -> void:
+	if multiplayer.is_server():
+		return
+	var spawner := _get_active_spawner()
+	if spawner and spawner.has_method("ensure_local_players"):
+		spawner.ensure_local_players(players_data)
+
+@rpc("any_peer", "call_remote", "unreliable_ordered")
+func sync_player_position(pos: Vector2) -> void:
+	var spawner := _get_active_spawner()
+	if spawner == null:
+		return
+	var parent := spawner.get_node_or_null(spawner.spawn_path)
+	if parent == null:
+		return
+	var sender_id := multiplayer.get_remote_sender_id()
+	var player := parent.get_node_or_null(str(sender_id))
+	if player is Node2D and not player.is_multiplayer_authority():
+		player.position = pos

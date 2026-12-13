@@ -55,6 +55,13 @@ func _physics_process(delta: float) -> void:
 	
 	move_and_slide()
 	
+	if (
+		multiplayer.has_multiplayer_peer()
+		and not (multiplayer.multiplayer_peer is OfflineMultiplayerPeer)
+		and multiplayer.multiplayer_peer.get_connection_status() == MultiplayerPeer.CONNECTION_CONNECTED
+	):
+		Networkhandler.sync_player_position.rpc(position)
+	
 	var pushed_objects: Array[Object] = []
 	for i in range(get_slide_collision_count()):
 		var collision = get_slide_collision(i)
